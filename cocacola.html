@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca‑Cola Experience</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050505;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(10, 10, 10, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        header .logo span {
+            font-size: 1.1rem;
+        }
+
+        header img {
+            height: 32px;
+        }
+
+        header nav a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 0.9rem;
+        }
+
+        header nav a:hover {
+            color: #fff;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+            background: radial-gradient(circle at top, #ff3b3b 0, #050505 55%);
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            animation: fadeInUp 1.4s ease forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        .hero .cta {
+            margin-top: 10px;
+        }
+
+        .hero button {
+            background: #fff;
+            color: #d60000;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        .hero button:hover {
+            background: #ffe5e5;
+        }
+
+        .hero-bottle {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-bottle img {
+            max-width: 260px;
+            filter: drop-shadow(0 0 25px rgba(0,0,0,0.8));
+            animation: floatBottle 3.5s ease-in-out infinite;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 80px 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-inner {
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .section:nth-of-type(odd) {
+            background: #111;
+        }
+
+        .section:nth-of-type(even) {
+            background: #181818;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section p {
+            line-height: 1.6;
+            font-size: 1rem;
+            color: #e0e0e0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: #ffb3b3;
+        }
+
+        .section img {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        }
+
+        .section-image-glow {
+            box-shadow: 0 0 35px rgba(255,0,0,0.6);
+        }
+
+        /* Scroll-animaties */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: 1s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: 1s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: 1s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            background: #050505;
+            color: #777;
+        }
+
+        /* Animaties */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatBottle {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .section-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            header nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca Cola logo">
+        <span>Coca‑Cola Experience</span>
+    </div>
+    <nav>
+        <a href="#history">Geschiedenis</a>
+        <a href="#world">Wereldwijd</a>
+        <a href="#zero">Zero Sugar</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <h1>De wereld van Coca‑Cola</h1>
+        <p>
+            Van de eerste apotheek in Atlanta tot een wereldwijd icoon. 
+            Ontdek de geschiedenis, de smaak en de evolutie van één van de meest herkenbare merken ooit.
+        </p>
+        <div class="cta">
+            <button onclick="document.getElementById('history').scrollIntoView({behavior: 'smooth'});">
+                Start de experience
+            </button>
+        </div>
+        <div class="hero-bottle">
+ 
+    </div>
+</section>
+
+<section class="section" id="history">
+    <div class="section-inner">
+        <div class="reveal-left">
+            <div class="tag">Sinds 1886</div>
+            <h2>Hoe het allemaal begon</h2>
+            <p>
+                In 1886 ontwikkelde apotheker John Pemberton in Atlanta een nieuwe drank die oorspronkelijk 
+                bedoeld was als medicinale tonic. De siroop werd gemengd met koolzuurhoudend water en al snel 
+                merkte men dat mensen vooral terugkwamen voor de smaak en de verfrissing.
+            </p>
+            <p>
+                Wat begon als een lokaal drankje, groeide dankzij slimme marketing, herkenbare branding 
+                en een unieke smaak uit tot een wereldwijd fenomeen. De naam “Coca‑Cola” en het iconische 
+                logo zijn inmiddels niet meer weg te denken uit de popcultuur.
+            </p>
+        </div>
+        <div class="reveal-right">
+   
+    </div>
+</section>
+
+<section class="section" id="world">
+    <div class="section-inner">
+        <div class="reveal-left">
+ 
+        </div>
+        <div class="reveal-right">
+            <div class="tag">Wereldwijd icoon</div>
+            <h2>Een merk in meer dan 200 landen</h2>
+            <p>
+                Coca‑Cola is tegenwoordig verkrijgbaar in vrijwel elk land ter wereld. 
+                De herkenbare rode kleur, het logo en de vorm van de fles zorgen ervoor dat je het merk 
+                direct herkent, waar je ook bent.
+            </p>
+            <p>
+                Reclamecampagnes draaien vaak om momenten van samen zijn, geluk en verfrissing. 
+                Van kerstcommercials tot grote sportevenementen: Coca‑Cola is er bijna altijd bij en 
+                speelt slim in op emoties en beleving.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="zero">
+    <div class="section-inner">
+        <div class="reveal-left">
+            <div class="tag">Zero Sugar</div>
+            <h2>Coca‑Cola Zero Sugar</h2>
+            <p>
+                Coca‑Cola Zero Sugar is ontwikkeld voor iedereen die de smaak van Coca‑Cola wil ervaren, 
+                maar dan zonder suiker. Door een combinatie van zoetstoffen en zorgvuldig afgestemde aroma’s 
+                komt de smaak verrassend dicht bij het origineel.
+            </p>
+            <p>
+                De Zero‑variant is vooral populair bij mensen die bewuster met hun suikerinname omgaan, 
+                maar niet willen inleveren op smaak en beleving. De zwarte en rode branding geeft de fles 
+                een moderne, krachtige uitstraling.
+            </p>
+        </div>
+        <div class="reveal-right">
+ 
+    </div>
+</section>
+
+<footer>
+    Deze site is een fan‑made design en niet officieel gelinkt aan The Coca‑Cola Company.
+</footer>
+
+<script>
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    function handleScroll() {
+        const trigger = window.innerHeight * 0.8;
+
+        reveals.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < trigger) {
+                el.classList.add('visible');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+</script>
+
+</body>
+</html>
